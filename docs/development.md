@@ -22,6 +22,11 @@ untouched. GitHub Actions runs it on every push and pull request
 ([`.github/workflows/ci.yml`](../.github/workflows/ci.yml)) and also runs a short reconstruction with
 the bundled model.
 
+The web page has its own tests (`cd web && npm test`). They load the exported models and check that
+the browser generator and discriminator give the same numbers as Python (saved in each model
+folder's `check.json`), that reconstruction keeps the visible pixels, and that the page renders.
+CI runs them too, along with a type check and a production build.
+
 ## Code map
 
 | File | What's in it |
@@ -33,13 +38,17 @@ the bundled model.
 | `dcgan_inpaint/inpaint.py` | `complete()`, the latent-space search, plus `masked_mse` / `psnr`. |
 | `dcgan_inpaint/viz.py` | Saves image grids as PNG. |
 | `dcgan_inpaint/cli.py` | The `train`, `complete` and `evaluate` commands. |
-| `app.py` | Gradio web demo. |
+| `app.py` | Python demo app (Gradio). |
+| `web/` | Browser demo; see [web/README.md](../web/README.md). |
+| `tools/export_web.py` | Writes the models in the format the browser demo reads. |
+| `tools/train_for_web.sh` | Train, score, copy to `pretrained/` and export for the web, in one go. |
+| `sst.config.ts` | AWS hosting for the browser demo; see [deploy-aws.md](deploy-aws.md). |
 
 ## Updating the bundled models
 
 ```bash
-python -m dcgan_inpaint train --dataset mnist --steps 8000 --out-dir runs/mnist
-cp runs/mnist/generator.keras runs/mnist/discriminator.keras pretrained/mnist/
+tools/train_for_web.sh mnist 20000
 ```
 
-Each pair is about 5 MB, small enough to keep in git.
+This trains, copies the result to `pretrained/mnist/` and exports it to `web/public/models/mnist/`.
+See [train-on-mac.md](train-on-mac.md). Each pair is about 5 MB, small enough to keep in git.

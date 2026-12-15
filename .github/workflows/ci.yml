@@ -21,3 +21,22 @@ jobs:
       - run: pytest -q
       - name: Reconstruct with the bundled MNIST model
         run: python -m dcgan_inpaint complete --model-dir pretrained/mnist --n 4 --iters 50 --restarts 2
+
+  web:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci
+      - name: Type check
+        run: npm run typecheck
+      - name: Tests (browser model matches the Python model)
+        run: npm test
+      - run: npm run build

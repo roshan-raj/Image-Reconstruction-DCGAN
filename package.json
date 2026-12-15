@@ -1,0 +1,13 @@
+{
+  "name": "image-reconstruction-dcgan-infra",
+  "private": true,
+  "type": "module",
+  "description": "Deploys the web demo in web/ to an S3 bucket behind Cloudflare. See docs/deploy-aws.md.",
+  "scripts": {
+    "deploy": "sst deploy --stage production",
+    "remove": "sst remove --stage production"
+  },
+  "devDependencies": {
+    "sst": "^4.17.2"
+  }
+}

@@ -16,8 +16,7 @@ so it runs on current Python and TensorFlow, on a plain laptop CPU.
    generator's images look like the dataset.
 2. **Reconstruct by searching.** Given a damaged image, we don't retrain anything. We search for the
    recipe whose generated image
-   - matches the pixels we *can* still see (the "contextual" loss, weighted so pixels right next to
-     the hole count most), and
+   - matches the pixels we *can* still see (the "contextual" loss), and
    - still looks real to the discriminator (the "perceptual" loss).
 
    We start from several random recipes at once, nudge them with gradient descent, keep the best
@@ -45,14 +44,24 @@ python -m dcgan_inpaint complete --model-dir pretrained/fashion_mnist --dataset 
 python -m dcgan_inpaint complete --image my_digit.png --invert --mask bottom   # your own image
 ```
 
-### Web demo
+### Web page
+
+[`web/`](web/) is a page that runs the whole thing in your browser with TensorFlow.js: pick a
+picture, hide part of it (or paint over it with the mouse), and watch the model fill it in.
+
+```bash
+cd web && npm install && npm run dev
+```
+
+It's a static site, hosted on AWS (S3 behind Cloudflare) the same way as latentfader:
+[docs/deploy-aws.md](docs/deploy-aws.md).
+
+### Python demo app
 
 ```bash
 pip install gradio
 python app.py
 ```
-
-Pick a test image or upload one, choose what to hide, and press **Reconstruct**.
 
 ## Train your own model
 
@@ -91,6 +100,16 @@ Colab:
 3. Download `runs/mnist/generator.keras` and `discriminator.keras` from the Files panel to keep them.
    Colab deletes its files when the session ends; to resume long runs, point `--out-dir` at a mounted
    Google Drive folder.
+
+### Train on your Mac and update the web page
+
+One command trains a model, scores it, and puts it on the web page:
+
+```bash
+tools/train_for_web.sh mnist 20000
+```
+
+Details, including Apple Silicon notes: [docs/train-on-mac.md](docs/train-on-mac.md).
 
 Longer runs and bigger batches give sharper samples. The networks are built for 28x28 grayscale
 images; larger colour images (for example faces) would need a bigger generator and discriminator,
@@ -137,6 +156,8 @@ plausible. The pictures are the better judge.
 
 - [How it works](docs/how-it-works.md): the GAN and the reconstruction search, explained simply
 - [Command reference](docs/usage.md): every option of `train`, `complete` and `evaluate`, plus Python usage
+- [Train on your Mac](docs/train-on-mac.md): train a better model and put it on the web page
+- [Host on AWS](docs/deploy-aws.md): deploy the web page to S3 behind Cloudflare
 - [Development](docs/development.md): setup, tests, CI and a map of the code
 
 ## Project layout
@@ -145,10 +166,13 @@ plausible. The pictures are the better judge.
 dcgan_inpaint/
   models.py    generator and discriminator
   train.py     training loop, checkpoints, export
-  masks.py     masks and the "near the hole counts more" weights
+  masks.py     mask shapes and loss weights
   inpaint.py   latent-space search that does the reconstruction
   cli.py       train / complete / evaluate commands
-app.py         Gradio demo
+app.py         Python demo app (Gradio)
+web/           browser demo (React + TensorFlow.js)
+sst.config.ts  AWS hosting for the browser demo
+tools/         export models for the web; train-and-publish script
 pretrained/    small trained models for MNIST and Fashion-MNIST
 tests/         pytest suite (runs in CI on every push)
 docs/          longer documentation
@@ -163,7 +187,7 @@ legacy/        the original 2019 Colab notebook
   `tf.train.Saver`, `trainable = False` on a compiled model) to TensorFlow 2 / Keras 3.
 - Fixed the "discrepancy between trainable weights" bug by writing an explicit training step.
 - Added one-sided label smoothing, seeding, resumable checkpoints, a CLI, an evaluation command,
-  tests, CI and a demo app.
+  tests, CI, a Python demo app and a browser demo.
 
 ## Reference
 
