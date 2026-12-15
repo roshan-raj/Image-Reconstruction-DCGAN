@@ -179,15 +179,37 @@ docs/          longer documentation
 legacy/        the original 2019 Colab notebook
 ```
 
-## What changed from the 2019 version
+## Then and now
 
-- The original was a Colab notebook that only *generated* digits; the reconstruction step was
-  planned but never finished. It's now implemented.
-- Ported from Keras 2 / TensorFlow 1 era APIs (`keras.layers.advanced_activations`,
-  `tf.train.Saver`, `trainable = False` on a compiled model) to TensorFlow 2 / Keras 3.
-- Fixed the "discrepancy between trainable weights" bug by writing an explicit training step.
-- Added one-sided label smoothing, seeding, resumable checkpoints, a CLI, an evaluation command,
-  tests, CI, a Python demo app and a browser demo.
+This repo started in January 2019 as my engineering final-year project, built in Google Colab
+notebooks. It was rebuilt in December 2026 so it runs today and does everything the project set out to do.
+
+| | 2019 (final-year project) | 2026 (rebuild) |
+|---|---|---|
+| **Goal** | Fill in missing parts of images with a DCGAN | Same |
+| **What worked** | A DCGAN that generates MNIST digits | Generation *and* reconstruction, on MNIST and Fashion-MNIST |
+| **Reconstruction** | Planned; a second notebook got as far as loading data and a checkpoint | Finished: latent-space search from Yeh et al. (2017), with scores against a plain fill |
+| **Stack** | Keras 2 on TensorFlow 1, in Colab notebooks | TensorFlow 2 / Keras 3 Python package with a command line tool |
+| **Training** | 3,000 steps, batch of 32, on Colab | 8,000 steps on a 4-core CPU; seeded, resumable, one command to train on a Mac |
+| **Results** | Sample grids saved by the notebook | Trained models in the repo, result images, and a PSNR table |
+| **Try it** | Open the notebook in Colab | A web page that runs the model in your browser, plus a Python demo app |
+| **Quality checks** | None | Tests and GitHub Actions on every change |
+| **Docs** | A one-line README | This README and the [docs/](docs/) folder |
+
+What it took to bring it up to date:
+
+- **Rewrote the old Keras code** for TensorFlow 2 / Keras 3. Old APIs such as
+  `keras.layers.advanced_activations` and `tf.train.Saver` no longer exist, and the old trick of
+  freezing the discriminator inside a compiled model gave a "discrepancy between trainable weights"
+  warning. An explicit training step replaces it.
+- **Finished the reconstruction step** that the original never reached, and measured it.
+- **Made training dependable:** one-sided label smoothing, fixed seeds, and checkpoints you can stop
+  and resume.
+- **Removed a Kaggle API key** that one notebook's saved output had exposed.
+- **Added the web demo**, ported to TensorFlow.js and checked against the Python model to six
+  decimal places, with hosting on AWS (S3 behind Cloudflare).
+
+The original notebook is kept, unchanged, in [legacy/](legacy/).
 
 ## Reference
 
