@@ -1,0 +1,5 @@
+# Tested with Python 3.10-3.13 on CPU.
+tensorflow==2.22.0
+keras==3.16.0
+numpy==2.5.5
+pillow==13.0.0

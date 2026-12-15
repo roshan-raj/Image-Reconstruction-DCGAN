@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dcgan-inpaint"
+version = "2.0.0"
+description = "Image reconstruction (inpainting) with a DCGAN, TensorFlow 2 / Keras 3"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Roshan Raj" }]
+dependencies = ["tensorflow>=2.16", "keras>=3.0", "numpy", "pillow"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+demo = ["gradio"]
+
+[project.scripts]
+dcgan-inpaint = "dcgan_inpaint.cli:main"
+
+[tool.setuptools]
+packages = ["dcgan_inpaint"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["ignore::DeprecationWarning:gast.*"]
