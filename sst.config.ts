@@ -8,10 +8,10 @@
  *     (HTTPS, caching) and not straight from S3,
  *   - no servers, no Lambda: the model runs in each visitor's browser.
  *
- * Deploy (from the repo root, with Node 20+):
+ * Deploy (from the repo root, with Node 20+ and pnpm):
  *
- *   npm install
- *   AWS_PROFILE=<your profile> npx sst deploy --stage production
+ *   pnpm install
+ *   AWS_PROFILE=<your profile> pnpm sst deploy --stage production
  *
  * Then in Cloudflare add a proxied CNAME from SITE_DOMAIN to the `websiteEndpoint` output,
  * with SSL mode "Flexible" for that host (S3 website endpoints only speak plain HTTP).
@@ -92,7 +92,7 @@ export default $config({
 
     // ---- Build the page and upload every file -------------------------------
     if (!$dev) {
-      execSync("npm ci --no-audit --no-fund && npm run build", { cwd: "web", stdio: "inherit" });
+      execSync("pnpm install --frozen-lockfile && pnpm --filter ./web build", { stdio: "inherit" });
       const dist = path.resolve("web/dist");
       const walk = (dir: string): string[] =>
         fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {

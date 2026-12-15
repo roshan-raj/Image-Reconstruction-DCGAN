@@ -6,10 +6,10 @@ hide part of it (preset shapes or paint with the mouse), and watch the model fil
 Built with React, Vite, Tailwind and TypeScript, styled like latentfader.
 
 ```bash
-npm install
-npm run dev        # local copy with live reload
-npm test           # checks the browser model matches the Python model, and the page renders
-npm run build      # production files in dist/
+pnpm install       # run anywhere in the repo; installs the page and the hosting tools
+pnpm dev           # local copy with live reload
+pnpm test          # checks the browser model matches the Python model, and the page renders
+pnpm build         # production files in dist/
 ```
 
 | Path | What's in it |

@@ -6,14 +6,14 @@ sharper digits and clothes, and a Mac is plenty for that: these are small networ
 ## One-time setup
 
 You need Python 3.11 to 3.13 (check with `python3 --version`; `brew install python@3.13` if not) and,
-for the web page, Node 20 or newer (`brew install node`).
+for the web page, Node 20 or newer and pnpm (`brew install node pnpm`).
 
 ```bash
 git clone https://github.com/roshan-raj/Image-Reconstruction-DCGAN.git
 cd Image-Reconstruction-DCGAN
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-(cd web && npm install)
+pnpm install
 ```
 
 TensorFlow ships a ready-made build for Apple Silicon (M1 to M4), so `pip install` is all it needs.
@@ -47,7 +47,7 @@ Keep the Mac awake while it trains: `caffeinate -i tools/train_for_web.sh mnist 
 ## See it, then publish it
 
 ```bash
-cd web && npm run dev        # opens a local copy of the page, usually at http://localhost:5173
+pnpm dev        # opens a local copy of the page, usually at http://localhost:5173
 ```
 
 If you like the result, commit the changed files in `pretrained/` and `web/public/models/`, and

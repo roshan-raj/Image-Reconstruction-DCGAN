@@ -35,11 +35,11 @@ cp "runs/$DATASET/generator.keras" "runs/$DATASET/discriminator.keras" "pretrain
 
 echo "== 4/4 Exporting it for the web page"
 python tools/export_web.py --dataset "$DATASET"
-if command -v npm >/dev/null && [ -d web/node_modules ]; then
-  (cd web && npm test)
+if command -v pnpm >/dev/null && [ -d web/node_modules ]; then
+  (cd web && pnpm test)
 else
-  echo "(skipping the web check: run 'cd web && npm install && npm test' to do it)"
+  echo "(skipping the web check: run 'pnpm install && pnpm test' to do it)"
 fi
 
 echo
-echo "Done. To see it: cd web && npm run dev   (then open the address it prints)"
+echo "Done. To see it: pnpm dev   (then open the address it prints)"

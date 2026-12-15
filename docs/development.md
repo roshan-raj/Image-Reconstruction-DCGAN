@@ -22,7 +22,7 @@ untouched. GitHub Actions runs it on every push and pull request
 ([`.github/workflows/ci.yml`](../.github/workflows/ci.yml)) and also runs a short reconstruction with
 the bundled model.
 
-The web page has its own tests (`cd web && npm test`). They load the exported models and check that
+The web page has its own tests (`pnpm install && pnpm test`). They load the exported models and check that
 the browser generator and discriminator give the same numbers as Python (saved in each model
 folder's `check.json`), that reconstruction keeps the visible pixels, and that the page renders.
 CI runs them too, along with a type check and a production build.

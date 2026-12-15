@@ -50,7 +50,7 @@ python -m dcgan_inpaint complete --image my_digit.png --invert --mask bottom   #
 picture, hide part of it (or paint over it with the mouse), and watch the model fill it in.
 
 ```bash
-cd web && npm install && npm run dev
+pnpm install && pnpm dev
 ```
 
 It's a static site, hosted on AWS (S3 behind Cloudflare) the same way as latentfader:

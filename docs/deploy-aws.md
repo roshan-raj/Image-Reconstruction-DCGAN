@@ -12,15 +12,15 @@ in [`sst.config.ts`](../sst.config.ts) and deployed with [SST](https://sst.dev).
 - An AWS account and an AWS CLI profile for it (`aws configure --profile <name>`).
 - A domain on Cloudflare. The default hostname is `dcgan.roshansidequest.com`; change it with
   `SITE_DOMAIN`.
-- Node 20 or newer.
+- Node 20 or newer, and pnpm (`npm install -g pnpm`, or `corepack enable`).
 
 ## Deploy
 
 ```bash
 cp .env.example .env      # then edit: SITE_DOMAIN, AWS_PROFILE, AWS_REGION
 set -a && source .env && set +a
-npm install
-npx sst deploy --stage production
+pnpm install
+pnpm sst deploy --stage production
 ```
 
 The deploy builds the page (`web/`), creates the bucket, and uploads every file. At the end it
@@ -67,7 +67,7 @@ demo that is typically a few cents a month or less; check the AWS billing page t
 ## Removing it
 
 ```bash
-npx sst remove --stage production
+pnpm sst remove --stage production
 ```
 
 The production stage is protected and set to keep its bucket, so `remove` leaves the bucket in place

@@ -1,0 +1,8 @@
+# One pnpm workspace: the repo root (SST hosting) and web/ (the browser demo).
+# `pnpm install` at the root installs both.
+packages:
+  - web
+
+# pnpm only runs install scripts for packages listed here.
+onlyBuiltDependencies:
+  - esbuild
