@@ -1,0 +1,19 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+runs/
+outputs/
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+kaggle.json
+
+# Web demo and hosting
+node_modules/
+web/dist/
+.sst/
+sst-env.d.ts
+.env
+*.tsbuildinfo
+.DS_Store

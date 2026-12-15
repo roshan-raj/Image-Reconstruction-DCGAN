@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+/* Fonts and colours follow latentfader (github.com/roshan-raj/latentfader) so the two demos look related. */
+@font-face {
+  font-family: "Archivo";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("./fonts/archivo-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Archivo";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("./fonts/archivo-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Patrick Hand SC";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./fonts/patrick-hand-sc-400-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Patrick Hand SC";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./fonts/patrick-hand-sc-400-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@theme {
+  --color-ground: #17181a;
+  --color-desk: #1e1f22;
+  --color-well: #121315;
+  --color-rule: #2c2d31;
+  --color-rule-strong: #3d3e43;
+  --color-ink: #f4f1ea;
+  --color-body: #d9d5cc;
+  --color-dim: #9d998f;
+  --color-tape: #ebe5d4;
+  --color-tape-ink: #1d1b17;
+  --color-hole: #e8573f;
+  --color-good: #7fc98f;
+  --font-sans: "Archivo", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-marker: "Patrick Hand SC", "Archivo", ui-sans-serif, sans-serif;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html {
+  color-scheme: dark;
+  background: var(--color-ground);
+  font-variant-numeric: tabular-nums;
+  scrollbar-color: var(--color-rule-strong) var(--color-ground);
+}
+::selection { background: var(--color-tape); color: var(--color-tape-ink); }
+:focus-visible { outline: 2px solid var(--color-tape); outline-offset: 3px; }
+
+/* An off-white strip of tape with marker lettering, used for labels. */
+.tape {
+  rotate: var(--tilt, 0deg);
+  background: var(--color-tape);
+  color: var(--color-tape-ink);
+  font-family: var(--font-marker);
+  line-height: 1.15;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.45), 0 4px 10px -4px rgb(0 0 0 / 0.5);
+  clip-path: polygon(0 4%, 3% 0, 97% 2%, 100% 0, 99% 96%, 100% 100%, 2% 98%, 0 100%);
+}
+
+/* 28x28 canvases are drawn big: keep the pixels sharp instead of blurry. */
+.pixels { image-rendering: pixelated; }
+
+input[type="range"] { accent-color: var(--color-tape); }

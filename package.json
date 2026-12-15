@@ -1,0 +1,17 @@
+{
+  "name": "image-reconstruction-dcgan",
+  "private": true,
+  "type": "module",
+  "description": "Browser demo (web/) and its AWS hosting (sst.config.ts). The Python package is set up in pyproject.toml.",
+  "scripts": {
+    "dev": "pnpm --filter ./web dev",
+    "build": "pnpm --filter ./web build",
+    "test": "pnpm --filter ./web test",
+    "deploy": "sst deploy --stage production",
+    "remove": "sst remove --stage production"
+  },
+  "devDependencies": {
+    "sst": "^4.17.2"
+  },
+  "packageManager": "pnpm@10.28.0"
+}
