@@ -8,7 +8,7 @@ pip install -r requirements-dev.txt
 pip install -e .        # optional: adds the `dcgan-inpaint` command
 ```
 
-Python 3.10 to 3.13. Everything runs on CPU; a GPU is used automatically if TensorFlow finds one.
+Python 3.11 to 3.13. Everything runs on CPU; a GPU is used automatically if TensorFlow finds one.
 
 ## Tests
 

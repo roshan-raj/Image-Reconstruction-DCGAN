@@ -1,5 +1,6 @@
-# Tested with Python 3.10-3.13 on CPU.
+# Tested on CPU with Python 3.11 to 3.13 (Keras 3.16 needs Python 3.11 or newer).
 tensorflow==2.22.0
 keras==3.16.0
-numpy==2.5.5
+numpy==2.5.5; python_version >= "3.12"
+numpy==2.4.6; python_version < "3.12"
 pillow==13.0.0
