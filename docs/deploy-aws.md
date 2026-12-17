@@ -7,6 +7,8 @@ The setup is the same as latentfader: an S3 bucket serves the files, Cloudflare 
 for HTTPS and caching, and the bucket only answers Cloudflare's IP addresses. It's described in code
 in [`sst.config.ts`](../sst.config.ts) and deployed with [SST](https://sst.dev).
 
+The live site is at [dcgan.roshansidequest.com](https://dcgan.roshansidequest.com/).
+
 ## What you need
 
 - An AWS account and an AWS CLI profile for it (`aws configure --profile <name>`).
@@ -36,6 +38,8 @@ In the Cloudflare dashboard for your domain:
 
 1. **DNS > Records > Add record**: type `CNAME`, name `dcgan` (or whatever `SITE_DOMAIN` starts
    with), target the `websiteEndpoint` output, proxy status **Proxied** (orange cloud).
+   The target is the hostname only, like `dcgan.roshansidequest.com.s3-website.ap-south-1.amazonaws.com`.
+   Leave out `http://` and any trailing `/`, or Cloudflare says "Content for CNAME record is invalid".
 2. **Rules > Configuration Rules**: for that hostname, set **SSL** to **Flexible**. S3 website
    endpoints only speak plain HTTP, so Cloudflare must talk HTTP to S3 while visitors still get HTTPS.
 

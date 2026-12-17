@@ -4,6 +4,8 @@ Fill in missing parts of an image with a Deep Convolutional GAN.
 This started as my engineering final-year project (2019, Keras + Colab) and was rebuilt in 2026
 so it runs on current Python and TensorFlow, on a plain laptop CPU.
 
+**Try it in your browser: [dcgan.roshansidequest.com](https://dcgan.roshansidequest.com/)**
+
 ![MNIST reconstruction](assets/mnist_center.png)
 
 *Top: original test images. Middle: the grey part is hidden from the model. Bottom: the model's reconstruction.*
@@ -53,7 +55,8 @@ picture, hide part of it (or paint over it with the mouse), and watch the model 
 pnpm install && pnpm dev
 ```
 
-It's a static site, hosted on AWS (S3 behind Cloudflare) the same way as latentfader:
+It's live at [dcgan.roshansidequest.com](https://dcgan.roshansidequest.com/): a static site,
+hosted on AWS (S3 behind Cloudflare) the same way as latentfader. How it's deployed:
 [docs/deploy-aws.md](docs/deploy-aws.md).
 
 ### Python demo app
@@ -192,7 +195,7 @@ notebooks. It was rebuilt in December 2026 so it runs today and does everything 
 | **Stack** | Keras 2 on TensorFlow 1, in Colab notebooks | TensorFlow 2 / Keras 3 Python package with a command line tool |
 | **Training** | 3,000 steps, batch of 32, on Colab | 8,000 steps on a 4-core CPU; seeded, resumable, one command to train on a Mac |
 | **Results** | Sample grids saved by the notebook | Trained models in the repo, result images, and a PSNR table |
-| **Try it** | Open the notebook in Colab | A web page that runs the model in your browser, plus a Python demo app |
+| **Try it** | Open the notebook in Colab | [A web page](https://dcgan.roshansidequest.com/) that runs the model in your browser, plus a Python demo app |
 | **Quality checks** | None | Tests and GitHub Actions on every change |
 | **Docs** | A one-line README | This README and the [docs/](docs/) folder |
 
